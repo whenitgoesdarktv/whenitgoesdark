@@ -4,7 +4,7 @@
   <meta name="p:domain_verify" content="30ec545cfc2ce8a57d4a64d5db0283c0"/>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Animated blackout survival stories: you live through a power outage day by day with a stick-figure hero and his cat, and the comments vote on what happens next. Free Blackout Survival Score and printable power outage checklist.">
+<meta name="description" content="Animated survival stories set in the dark: blackouts, storms and whatever comes out when the power dies, with a stick-figure hero and his cat, Lando. Free Blackout Survival Score and printable power outage checklist.">
 <link rel="canonical" href="https://whenitgoesdarktv.github.io/whenitgoesdark/">
 <meta property="og:title" content="When It Goes Dark: Blackout Survival Stories">
 <meta property="og:description" content="Could you last a blackout? Take the free Blackout Survival Score.">
@@ -126,8 +126,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: var(--step-2); li
 .ep { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 .ep > * { min-width: 0; }
 .ep-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.ep-card .shot { aspect-ratio: 16 / 10; max-width: 100%; background: url("img/share.jpg") center / cover; position: relative; }
-.ep-card .shot span { position: absolute; left: 12px; top: 12px; font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; background: #070b13; color: var(--amber); padding: 4px 8px; border-radius: 4px; }
+.ep-card .shot { aspect-ratio: 16 / 9; max-width: 100%; background: url("img/share.jpg") center / cover; position: relative; }
+.ep-card .shot span { position: absolute; left: 12px; bottom: 12px; font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; background: #070b13; color: var(--amber); padding: 4px 8px; border-radius: 4px; }
 .ep-card .meta { padding: 16px 18px 18px; }
 .ep-card .meta h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: var(--step-1); letter-spacing: .02em; }
 .ep-card .meta p { margin: 0; color: var(--muted); font-size: var(--step--1); }
@@ -138,7 +138,16 @@ h2 { font-family: var(--display); font-weight: 400; font-size: var(--step-2); li
 .platforms { display: flex; flex-wrap: wrap; gap: 10px; }
 .platforms a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: var(--step--1); }
 .platforms a:hover { border-color: var(--amber); color: var(--amber); }
-@media (max-width: 820px) { .ep { grid-template-columns: 1fr; } }
+a.shot { display: block; }
+.more-h { margin: clamp(40px, 6vw, 64px) 0 18px; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.story { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; color: var(--text); text-decoration: none; }
+.story:hover { border-color: var(--amber); }
+.story .thumb { display: block; aspect-ratio: 16 / 9; background: #0a101c center / cover no-repeat; }
+.story .txt { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.story .txt b { font-size: var(--step-0); line-height: 1.25; }
+.story .txt span { color: var(--muted); font-size: var(--step--1); }
+@media (max-width: 820px) { .ep { grid-template-columns: 1fr; } .more { grid-template-columns: 1fr; } }
 
 /* ---- quiz */
 .quiz { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -229,10 +238,10 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
       <div class="hero-copy">
         <p class="eyebrow">An animated survival series</p>
         <h1 class="title" id="title"><span class="lit">WHEN IT GOES</span><span class="dark">DARK</span></h1>
-        <p>2:14 a.m. The power dies. You're on the 14th floor with one headlamp, six gallons of water, and Lando, who is <em>not helping</em>. A new day of the story drops every day, and the comments vote on what you do next.</p>
+        <p>The power dies. Then something else shows up in the dark. You live through it with one headlamp and Lando, an orange cat who is <em>not helping</em>. A new full story every week, a new Short every day at 6 PM, and in the comments you decide what you'd do.</p>
         <div class="ctas">
-          <a class="btn primary" id="watchBtn" href="https://www.youtube.com/shorts/Hz17YrZmc2Y" target="_blank" rel="noopener">Watch the finale</a>
-          <a class="btn ghost" href="https://www.youtube.com/watch?v=97WA72zzAa8" target="_blank" rel="noopener">Season 1 in 10 minutes</a>
+          <a class="btn primary" id="watchBtn" href="https://youtu.be/DnZv-ssoP7s" target="_blank" rel="noopener">Watch the newest story</a>
+          <a class="btn ghost" href="#more">All stories</a>
           <a class="btn ghost" href="#score">Take the Survival Score</a>
         </div>
       </div>
@@ -243,37 +252,51 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
   <div class="hud" role="note" aria-label="Status bar from the show">
     <div class="wrap">
       <span><b>POWER:</b> <span class="off blink">OFF</span></span>
-      <span><b>WATER:</b> 6 GAL</span>
-      <span><b>WIRE:</b> CUT</span>
+      <span><b>DAY:</b> 30</span>
+      <span><b>NOISE:</b> NONE</span>
       <span><b>PHONE:</b> <span class="warn">8%</span></span>
-      <span><b>LANDO:</b> ADOPTED WALT</span>
+      <span><b>LANDO:</b> ABOUT TO MEOW</span>
     </div>
   </div>
 
   <section class="band" id="episode">
     <div class="wrap ep">
       <div class="ep-card">
-        <div class="shot" role="img" aria-label="At the back of an ambulance, an older man on a stretcher hands the hero his front door key while Lando the cat sleeps on his chest" style="background-image:url('img/ep07.jpg')"><span>SEASON 1 FINALE · NEW</span></div>
+        <a class="shot" href="https://youtu.be/DnZv-ssoP7s" target="_blank" rel="noopener" aria-label="Watch Zombies Hunt by Sound. You Have a Cat. on YouTube" style="background-image:url('img/story-zombie.webp')"><span>NEW · DEC 2</span></a>
         <div class="meta">
-          <h3>THE LONG WAY</h3>
-          <p>A downed wire · a text that gets through · a key</p>
+          <h3>ZOMBIES HUNT BY SOUND</h3>
+          <p>30 days in a dark city · a knock at 3 AM · a cat who won't stay quiet</p>
         </div>
       </div>
       <div>
-        <p class="eyebrow">Now voting</p>
-        <h2>Season 1 is over. You pick Season 2.</h2>
-        <p class="lede">You picked help. But the ground around a downed line can be live up to 35 feet away, and he was inside that circle, so helping him meant not going to him. Not yet. Now the hurricane season is over. Snowed in at a mountain hotel, or lost in a dark hospital? The majority picks Season 2.</p>
-        <div class="vote" aria-hidden="true"><div class="leave">HOTEL</div><div class="stay">HOSPITAL</div></div>
-        <p class="fine" style="margin-bottom:12px">HOTEL = snowed in at a mountain hotel · HOSPITAL = lost in a dark hospital. Vote in the comments of the finale on any app:</p>
+        <p class="eyebrow">Newest story · 9 min</p>
+        <h2>Zombies Hunt by Sound. You Have a Cat.</h2>
+        <p class="lede">The city goes dark block by block. Then somebody screams, and hundreds of feet start running toward it. Thirty days in one apartment, a neighbor knocking at 3 AM, and Lando, who has opinions about all of it.</p>
+        <div class="vote" aria-hidden="true"><div class="stay">BRING</div><div class="leave">LEAVE</div></div>
+        <p class="fine" style="margin-bottom:12px">After Day 30, would you still bring Lando? Tell us in the comments:</p>
         <div class="platforms">
-          <a id="lnk-yt" href="https://www.youtube.com/shorts/Hz17YrZmc2Y" target="_blank" rel="noopener">YouTube</a>
-          <a id="lnk-tt" href="https://www.tiktok.com/@whenitgoesdarktv/video/7706174427544751374" target="_blank" rel="noopener">TikTok</a>
-          <a id="lnk-ig" href="https://www.instagram.com/reel/DfhhdPrN89s/" target="_blank" rel="noopener">Instagram</a>
-          <a id="lnk-fb" href="https://www.facebook.com/reel/2193246931290840" target="_blank" rel="noopener">Facebook</a>
+          <a id="lnk-yt" href="https://youtu.be/DnZv-ssoP7s" target="_blank" rel="noopener">Watch on YouTube</a>
         </div>
-        <p class="fine" style="margin-top:16px"><b>Catch up:</b> <a href="https://www.youtube.com/watch?v=97WA72zzAa8" target="_blank" rel="noopener"><b>All of Season 1 in one video (10 min)</b></a> · <a href="https://www.youtube.com/shorts/0jUq0fPPbLQ" target="_blank" rel="noopener">Day 1: The 14th Floor</a> · <a href="https://www.youtube.com/shorts/HPA2GyruEic" target="_blank" rel="noopener">Day 2: The street is a river</a> · <a href="https://www.youtube.com/shorts/TML_HAKWu38" target="_blank" rel="noopener">Day 3: Tornado on the ridge</a> · <a href="https://www.youtube.com/shorts/46ikDcQTgOc" target="_blank" rel="noopener">Day 4: The locked door</a> · <a href="https://www.youtube.com/shorts/OvDneI6owFY" target="_blank" rel="noopener">Day 5: The cellar</a> · <a href="https://www.youtube.com/shorts/tEpZF3wpD4M" target="_blank" rel="noopener">Day 6: The second roar</a> · <a href="https://www.youtube.com/shorts/oEwaavdZ-do" target="_blank" rel="noopener">What if you stayed? (alternate ending)</a></p>
-        <p class="fine" style="margin-top:10px">Can't wait for Season 2? <a href="game.html"><b>Play The 14th Floor: choose your own path</b></a> and try to find all 7 endings. Or take today's one-minute decision: <a href="daily.html"><b>STAY or LEAVE Daily</b></a>.</p>
+        <p class="fine" style="margin-top:16px">New Shorts from this story every day at 6 PM ET on <a href="https://www.youtube.com/@whenitgoesdarktv/shorts" target="_blank" rel="noopener">YouTube</a>, <a href="https://www.tiktok.com/@whenitgoesdarktv" target="_blank" rel="noopener">TikTok</a>, <a href="https://www.instagram.com/whenitgoesdarktv/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.facebook.com/whenitgoesdarktv" target="_blank" rel="noopener">Facebook</a>.</p>
       </div>
+    </div>
+    <div class="wrap" id="more">
+      <h2 class="more-h">More stories</h2>
+      <div class="more">
+        <a class="story" href="https://youtu.be/02QqoGE9DeQ" target="_blank" rel="noopener">
+          <span class="thumb" style="background-image:url('img/story-cyclops.webp')"></span>
+          <span class="txt"><b>Don't Wake the Cyclops</b><span>Trapped in a giant's cave with a dying headlamp, inspired by Homer's Odyssey.</span></span>
+        </a>
+        <a class="story" href="https://youtu.be/uczZ2aDGf6E" target="_blank" rel="noopener">
+          <span class="thumb" style="background-image:url('img/story-hotel.webp')"></span>
+          <span class="txt"><b>Winter Storm: 12 Hours Trapped in a Hotel With No Power</b><span>Snowed in at a mountain hotel, and the generator is running in the lobby.</span></span>
+        </a>
+        <a class="story" href="https://www.youtube.com/watch?v=97WA72zzAa8" target="_blank" rel="noopener">
+          <span class="thumb" style="background-image:url('img/share.jpg')"></span>
+          <span class="txt"><b>Season 1 in 10 Minutes</b><span>A hurricane hits and the power dies on the 14th floor. The whole first season in one video.</span></span>
+        </a>
+      </div>
+      <p class="fine" style="margin-top:18px">Want to choose for yourself? <a href="game.html"><b>Play The 14th Floor: choose your own path</b></a> and try to find all 7 endings. Or take today's one-minute decision: <a href="daily.html"><b>STAY or LEAVE Daily</b></a>.</p>
     </div>
   </section>
 
@@ -428,7 +451,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
 <script>
 (function () {
   // Site settings. KIT_FORM_ID is filled in once the free Kit account exists.
-  var CONFIG = { KIT_FORM_ID: "10116295", EPISODE_URL: "https://www.youtube.com/shorts/Hz17YrZmc2Y", FACEBOOK_URL: "" };
+  var CONFIG = { KIT_FORM_ID: "10116295", EPISODE_URL: "https://youtu.be/DnZv-ssoP7s", FACEBOOK_URL: "" };
   if (CONFIG.FACEBOOK_URL) { var fb = document.getElementById("lnk-fb"); fb.href = CONFIG.FACEBOOK_URL; fb.hidden = false; }
   document.getElementById("watchBtn").href = CONFIG.EPISODE_URL;
 
